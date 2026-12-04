@@ -1,0 +1,2332 @@
+<!-- AUTO-GENERATED — do not edit directly. Edit files in sections/ and run ./build.sh -->
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  />
+  <link rel="icon" type="image/x-icon" href="images/mercury_icon.ico" />
+  <title>Mercury — Das Open-Source-KW-Modem | Rhizomatica</title>
+  <meta
+    name="description"
+    content="Mercury ist das weltweit erste vollständig quelloffene digitale OFDM-Funkprotokoll für KW-Rundsendungen (Broadcast) und ARQ-Punkt-zu-Punkt-Verbindungen. Entwickelt für Notfunk, abgelegene Gemeinschaften und ein freies Internet. GPL-3.0 | Unterstützt von ARDC."
+  />
+  <meta
+    name="keywords"
+    content="KW-Modem, HF-Modem, Open Source, Amateurfunk, Funkamateur, HERMES, Rhizomatica, ARDC, FreeDV, Notfunk, Digitalfunk, OFDM, ARQ, Kurzwelle, Winlink, VARA"
+  />
+  <meta
+    property="og:title"
+    content="Mercury - Das Open-Source-KW-Modem"
+  />
+  <meta
+    property="og:description"
+    content="Wir verbinden die Unverbundenen. Das weltweit erste vollständig quelloffene KW-Modem — entwickelt für Notfälle, abgelegene Gemeinschaften und ein freies Internet."
+  />
+  <meta
+    property="og:type"
+    content="website"
+  />
+  <meta
+    property="og:url"
+    content="https://mercury.rhizomatica.org"
+  />
+  <meta
+    property="og:site_name"
+    content="Mercury by Rhizomatica"
+  />
+  <meta
+    name="twitter:card"
+    content="summary_large_image"
+  />
+  <meta
+    name="twitter:title"
+    content="Mercury — Das Open-Source-KW-Modem"
+  />
+  <meta
+    name="twitter:description"
+    content="Wir verbinden die Unverbundenen. Open Source, GPL-3.0"
+  />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            heading: ['Rubik', 'sans-serif'],
+            body: ['Rubik', 'sans-serif'],
+          },
+          colors: {
+            space: '#020C1B',
+            navy: '#0A1929',
+            'navy-light': '#0D2137',
+            primary: '#ED4E0F',
+            'primary-dark': '#C43D0C',
+            ember: '#ED4E0F',
+            violet: '#7B4FFF',
+            'slate-text': '#CCD6F6',
+            'slate-muted': '#8892B0',
+          },
+        },
+      },
+    };
+  </script>
+
+  <link
+    rel="stylesheet"
+    href="css/styles.css"
+  />
+</head>
+
+<body class="bg-space">
+
+  <!-- ═══════════════════════════════ NAVBAR ═══════════════════════════════ -->
+  <nav
+    class="fixed top-0 left-0 right-0 z-50 bg-space border-b border-[rgba(237,78,15,0.1)]"
+    aria-label="Hauptnavigation"
+  >
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20">
+
+        <!-- Logo -->
+        <div class="flex items-center gap-3">
+          <a
+            href="https://www.rhizomatica.org"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Website von Rhizomatica"
+          >
+            <img
+              src="images/logo.png"
+              alt="Rhizomatica"
+              width="76"
+              height="56"
+              class="h-12 w-auto flex-shrink-0"
+              loading="eager"
+              decoding="async"
+            />
+          </a>
+          <a
+            href="https://hermes.radio/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Website des HERMES-Projekts"
+          >
+            <img
+              src="images/logo-hermes-500.png"
+              alt="HERMES-Projekt"
+              width="91"
+              height="66"
+              class="h-12 w-auto flex-shrink-0 invert"
+              loading="eager"
+              decoding="async"
+            />
+          </a>
+          <a
+            href="#"
+            class="flex flex-col leading-none"
+            aria-label="Mercury — Startseite"
+          >
+            <span class="font-heading font-bold text-[40px] text-white tracking-tight">Mercury</span>
+            <span
+              class="text-[15px] text-primary font-mono tracking-widest uppercase"
+              style="opacity:0.7"
+            >KW-Modem</span>
+          </a>
+        </div>
+
+        <!-- Desktop nav links -->
+        <ul
+          class="hidden md:flex items-center gap-8"
+          role="list"
+        >
+          <li><a
+              href="#features"
+              class="text-slate-muted hover:text-primary text-sm font-medium tracking-wide"
+            >Funktionen</a></li>
+          <li><a
+              href="#how-it-works"
+              class="text-slate-muted hover:text-primary text-sm font-medium tracking-wide"
+            >So funktioniert’s</a></li>
+          <li><a
+              href="#testimonials"
+              class="text-slate-muted hover:text-primary text-sm font-medium tracking-wide"
+            >Stimmen</a></li>
+          <li><a
+              href="#get-started"
+              class="text-slate-muted hover:text-primary text-sm font-medium tracking-wide"
+            >Loslegen</a></li>
+        </ul>
+
+        <!-- Language switcher desktop -->
+        <div class="hidden md:flex items-center gap-2 ml-6 pl-6 border-l border-[rgba(237,78,15,0.2)]">
+          <a
+            href="index.html"
+            class="text-xs font-medium text-slate-muted hover:text-primary uppercase tracking-wider"
+          >EN</a>
+          <span
+            class="text-xs text-slate-muted"
+            style="opacity:0.3"
+          >|</span>
+          <a
+            href="index.pt-br.html"
+            class="text-xs font-medium text-slate-muted hover:text-primary uppercase tracking-wider"
+          >PT</a>
+          <span
+            class="text-xs text-slate-muted"
+            style="opacity:0.3"
+          >|</span>
+          <a
+            href="index.es.html"
+            class="text-xs font-medium text-slate-muted hover:text-primary uppercase tracking-wider"
+          >ES</a>
+          <span
+            class="text-xs text-slate-muted"
+            style="opacity:0.3"
+          >|</span>
+          <a
+            href="index.de.html"
+            class="text-xs font-semibold text-primary uppercase tracking-wider"
+          >DE</a>
+        </div>
+
+        <!-- Desktop CTAs -->
+        <div class="hidden md:flex items-center gap-4">
+          <a
+            href="https://github.com/Rhizomatica/mercury"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-slate-muted hover:text-white"
+            aria-label="Mercury auf GitHub ansehen"
+          >
+            <svg
+              class="w-5 h-5"
+              fill="currentColor"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path
+                d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"
+              />
+            </svg>
+          </a>
+          <a
+            href="https://github.com/Rhizomatica/mercury/releases"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 bg-primary hover:bg-primary-dark text-black font-bold text-sm px-5 py-2.5 rounded-lg"
+          >
+            Download
+            <svg
+              class="w-4 h-4"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              aria-hidden="true"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2.5"
+                d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
+              />
+            </svg>
+          </a>
+        </div>
+
+        <!-- Mobile hamburger -->
+        <button
+          id="hamburger-btn"
+          class="md:hidden text-slate-muted hover:text-white p-2"
+          aria-label="Menü öffnen"
+          onclick="toggleMenu()"
+        >
+          <svg
+            class="w-6 h-6"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M4 6h16M4 12h16M4 18h16"
+            />
+          </svg>
+        </button>
+
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile overlay -->
+  <div
+    id="mobile-overlay"
+    class="mobile-overlay fixed inset-0 z-40 bg-black/60 md:hidden"
+    onclick="toggleMenu()"
+  ></div>
+
+  <!-- Mobile drawer -->
+  <div
+    id="mobile-drawer"
+    class="mobile-drawer fixed top-0 right-0 h-full w-72 z-50 bg-navy border-l border-[rgba(237,78,15,0.15)] flex-col pt-20 pb-8 px-8 md:hidden"
+  >
+    <nav class="flex flex-col gap-6">
+      <a
+        href="#features"
+        class="text-slate-text hover:text-primary text-lg font-medium"
+        onclick="toggleMenu()"
+      >Funktionen</a>
+      <a
+        href="#how-it-works"
+        class="text-slate-text hover:text-primary text-lg font-medium"
+        onclick="toggleMenu()"
+      >So funktioniert’s</a>
+      <a
+        href="#testimonials"
+        class="text-slate-text hover:text-primary text-lg font-medium"
+        onclick="toggleMenu()"
+      >Stimmen</a>
+      <a
+        href="#get-started"
+        class="text-slate-text hover:text-primary text-lg font-medium"
+        onclick="toggleMenu()"
+      >Loslegen</a>
+    </nav>
+
+    <!-- Language switcher mobile -->
+    <div class="flex items-center justify-center gap-3 py-4 border-y border-[rgba(237,78,15,0.1)] mb-4">
+      <a
+        href="index.html"
+        class="text-xs font-medium text-slate-muted hover:text-primary uppercase tracking-wider"
+      >EN</a>
+      <span
+        class="text-xs text-slate-muted"
+        style="opacity:0.3"
+      >|</span>
+      <a
+        href="index.pt-br.html"
+        class="text-xs font-medium text-slate-muted hover:text-primary uppercase tracking-wider"
+      >PT</a>
+      <span
+        class="text-xs text-slate-muted"
+        style="opacity:0.3"
+      >|</span>
+      <a
+        href="index.es.html"
+        class="text-xs font-medium text-slate-muted hover:text-primary uppercase tracking-wider"
+      >ES</a>
+      <span
+        class="text-xs text-slate-muted"
+        style="opacity:0.3"
+      >|</span>
+      <a
+        href="index.de.html"
+        class="text-xs font-semibold text-primary uppercase tracking-wider"
+      >DE</a>
+    </div>
+
+    <div class="flex flex-col gap-3">
+      <a
+        href="https://github.com/Rhizomatica/mercury"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="flex items-center justify-center gap-2 border border-[rgba(237,78,15,0.3)] text-slate-text hover:text-primary font-semibold py-3 rounded-lg"
+      >
+        <svg
+          class="w-5 h-5"
+          fill="currentColor"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+        >
+          <path
+            d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"
+          />
+        </svg>
+        GitHub
+      </a>
+      <a
+        href="https://github.com/Rhizomatica/mercury/releases"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="flex items-center justify-center gap-2 bg-primary text-black font-bold py-3 rounded-lg"
+      >
+        Download
+      </a>
+    </div>
+  </div>
+
+  <main>
+
+    <!-- ═══════════════════════════════ HERO ═══════════════════════════════ -->
+    <section
+      id="hero"
+      class="section-padding bg-grid pt-32 md:pt-40 relative grid-bg"
+      aria-label="Hero"
+      style="background-image: url('images/waves.svg'); background-size: cover; background-position: center center; background-repeat: no-repeat;"
+    >
+      <div class="max-w-5xl mx-auto px-6 text-center">
+
+        <div
+          class="inline-flex items-center gap-2.5 border border-[rgba(237,78,15,0.25)] bg-[rgba(237,78,15,0.05)] rounded-full px-5 py-2 mb-10"
+          role="note"
+        >
+          <span
+            class="w-2 h-2 rounded-full bg-primary"
+            aria-hidden="true"
+          ></span>
+          <span class="text-primary text-xs font-semibold tracking-[0.2em] uppercase">HERMES-Projekt · Rhizomatica</span>
+        </div>
+
+        <h1
+          class="font-heading font-black leading-none tracking-tight mb-8 text-white"
+          style="font-size: clamp(2.6rem, 9vw, 7rem);"
+        >
+          DATENFUNK ÜBERALL
+        </h1>
+
+        <p
+          class="text-slate-muted max-w-2xl mx-auto mb-12 leading-relaxed"
+          style="font-size: clamp(1rem, 2vw, 1.2rem);"
+        >
+          Mercury ist ein <span class="text-primary font-medium">vollständig quelloffenes KW-Modem</span> — entwickelt
+          für Notfunk, abgelegene Gemeinschaften und Funkamateure. Entwickelt von Rhizomatica im Rahmen des
+          <a
+            href="https://hermes.radio/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-primary hover:underline"
+          >HERMES-Projekts</a>.
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a
+            href="https://github.com/Rhizomatica/mercury/releases"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-3 bg-primary hover:bg-primary-dark text-black font-bold px-8 py-4 rounded-xl text-base"
+          >
+            <svg
+              class="w-5 h-5"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              aria-hidden="true"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2.5"
+                d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
+              />
+            </svg>
+            Kostenlos herunterladen
+          </a>
+          <a
+            href="https://github.com/Rhizomatica/mercury"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-3 border border-[rgba(237,78,15,0.3)] hover:border-primary text-slate-text hover:text-primary font-semibold px-8 py-4 rounded-xl text-base"
+          >
+            <svg
+              class="w-5 h-5"
+              fill="currentColor"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path
+                d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"
+              />
+            </svg>
+            Quellcode ansehen
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    
+
+    <!-- ═══════════════════════════ SOCIAL PROOF ═══════════════════════════ -->
+    <section
+      class="bg-navy border-y border-[rgba(237,78,15,0.1)] py-6"
+      aria-label="Die wichtigsten Merkmale"
+    >
+      <div class="max-w-6xl mx-auto px-6">
+        <ul
+          class="flex flex-wrap items-center justify-center gap-x-10 gap-y-4"
+          role="list"
+        >
+          <li class="flex items-center gap-2"><span class="text-primary">⭐</span><span
+              id="gh-stars"
+              class="text-slate-muted text-sm font-medium"
+            >150+ GitHub-Sterne</span></li>
+          <li class="flex items-center gap-2"><span class="text-primary">🔱</span><span
+              class="text-slate-muted text-sm font-medium"
+            >Open Source unter GPL-3.0</span></li>
+          <li class="flex items-center gap-2"><span class="text-primary">📡</span><span
+              class="text-slate-muted text-sm font-medium"
+            >Für KW-Funk geeignet</span></li>
+          <!-- <li class="flex items-center gap-2"><span class="text-primary">🛡</span><span class="text-slate-muted text-sm font-medium"></span></li> -->
+          <!-- <li class="flex items-center gap-2"><span class="text-primary">🌍</span><span class="text-slate-muted text-sm font-medium">Used in 20+ Countries</span></li> -->
+          <li class="flex items-center gap-2"><span class="text-primary">🪟</span><span
+              class="text-slate-muted text-sm font-medium"
+            >Linux &amp; Windows</span></li>
+          <li class="flex items-center gap-2"><span class="text-primary">🔁</span><span
+              class="text-slate-muted text-sm font-medium"
+            >16+ Versionen</span></li>
+          <li class="flex items-center gap-2"><span class="text-primary">🤝</span><span
+              class="text-slate-muted text-sm font-medium"
+            >VARA-kompatibel</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════ DONATE ════════════════════════════ -->
+    <section
+      id="donate"
+      class="section-padding bg-navy relative overflow-hidden"
+      aria-labelledby="donate-heading"
+    >
+      <!-- Decorative background gradient -->
+      <div
+        class="absolute inset-0 pointer-events-none"
+        aria-hidden="true"
+      ></div>
+
+      <div class="max-w-3xl mx-auto px-6 text-center relative z-10">
+
+        <!-- Section badge -->
+        <span
+          class="inline-block text-primary text-xs font-semibold tracking-[0.25em] uppercase border border-[rgba(237,78,15,0.25)] bg-[rgba(237,78,15,0.05)] rounded-full px-4 py-1.5 mb-6"
+        >
+          Open Source unterstützen
+        </span>
+
+        <!-- Heading -->
+        <h2
+          id="donate-heading"
+          class="font-heading font-black text-white mb-6"
+          style="font-size: clamp(2rem, 5vw, 3.5rem);"
+        >
+          Helfen Sie mit, Mercury <span class="text-primary">für immer frei</span> zu halten
+        </h2>
+
+        <!-- Description -->
+        <p class="text-slate-muted max-w-xl mx-auto mb-10 leading-relaxed text-base">
+          Mercury wird entwickelt von
+          <a
+            href="https://www.rhizomatica.org"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-primary hover:underline font-medium"
+          >Rhizomatica</a>, einer gemeinnützigen Organisation, die abgelegene und unterversorgte
+          Gemeinschaften mit quelloffener Telekommunikation verbindet.
+        </p>
+
+        <!-- Donate card -->
+        <div class="inline-block p-8 md:p-10 rounded-3xl border border-[rgba(237,78,15,0.2)] bg-[rgba(10,25,41,0.7)] backdrop-blur">
+
+          <!-- Heart icon -->
+          <div class="mb-6">
+            <div class="mx-auto w-16 h-16 rounded-2xl bg-[rgba(237,78,15,0.1)] flex items-center justify-center">
+              <svg
+                class="w-8 h-8 text-primary"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- Call to action text -->
+          <p class="text-white font-heading font-bold text-lg md:text-xl mb-6">
+            Ihre Unterstützung bewirkt etwas
+          </p>
+
+          <!-- Benefits list -->
+          <ul
+            class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 mb-8 text-slate-muted text-sm"
+            role="list"
+          >
+            <li class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-primary flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+              </svg>
+              <span>Lizenziert unter GPL-3.0</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-primary flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+              </svg>
+              <span>Keine Herstellerbindung</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-primary flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+              </svg>
+              <span>Von der Community getragen</span>
+            </li>
+          </ul>
+
+          <!-- PayPal donate form -->
+          <form
+            action="https://www.paypal.com/donate"
+            method="post"
+            target="_top"
+            class="inline-block"
+          >
+            <input
+              type="hidden"
+              name="hosted_button_id"
+              value="PR3K4VEEFHFZA"
+            />
+            <button
+              type="submit"
+              name="submit"
+              title="Per PayPal spenden"
+              class="inline-flex items-center gap-3 bg-primary hover:bg-primary-dark text-black font-bold px-10 py-4 rounded-xl text-base transition-colors cursor-pointer"
+            >
+              <svg
+                class="w-5 h-5"
+                fill="currentColor"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+              </svg>
+              Mit PayPal spenden
+            </button>
+            <img
+              alt=""
+              src="https://www.paypal.com/en_US/i/scr/pixel.gif"
+              width="1"
+              height="1"
+              class="hidden"
+            />
+          </form>
+
+          <!-- Bottom note -->
+          <p class="text-slate-muted text-xs mt-5 opacity-60">
+            Sichere Zahlungsabwicklung über PayPal
+          </p>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════ FEATURES ═══════════════════════════ -->
+    <section
+      id="features"
+      class="section-padding bg-space"
+      aria-labelledby="features-heading"
+    >
+      <div class="max-w-7xl mx-auto px-6">
+
+        <div class="text-center mb-14">
+          <span
+            class="inline-block text-primary text-xs font-semibold tracking-[0.25em] uppercase border border-[rgba(237,78,15,0.25)] bg-[rgba(237,78,15,0.05)] rounded-full px-4 py-1.5 mb-5"
+          >
+            Funktionen
+          </span>
+          <!-- <h2
+            id="features-heading"
+            class="font-heading font-black text-white mb-5"
+            style="font-size: clamp(2rem, 5vw, 3.5rem);"
+          >
+            Alles, was Sie brauchen, <span class="text-primary">nichts, was Sie nicht brauchen</span>
+          </h2> -->
+          <p class="text-slate-muted max-w-xl mx-auto leading-relaxed">
+            Mercury bietet hochwertigen KW-Datenfunk in einem schlanken, quelloffenen Paket.
+          </p>
+        </div>
+
+        <div
+          class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"
+          role="list"
+          aria-label="Funktionen von Mercury"
+        >
+
+          <div
+            class="p-6 rounded-2xl border border-[rgba(237,78,15,0.1)] bg-[rgba(10,25,41,0.6)]"
+            role="listitem"
+          >
+            <div class="mb-4 p-2.5 inline-block rounded-xl bg-[rgba(237,78,15,0.08)]">
+              <svg
+                viewBox="0 0 48 48"
+                fill="none"
+                class="w-7 h-7"
+                aria-hidden="true"
+              >
+                <path
+                  d="M8 24h8l4-12 8 24 4-12h8"
+                  stroke="#ED4E0F"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </div>
+            <h3 class="font-heading font-bold text-white text-base mb-2.5">Adaptives ARQ-Protokoll</h3>
+            <p class="text-slate-muted text-sm leading-relaxed">Intelligente Fehlerkorrektur mit Verbindungsaufbau per
+              Handshake (Connect/Accept),
+              ACK/Wiederholungslogik, Keepalive und geordnetem Verbindungsabbau. Jedes Byte kommt an — auch unter schwierigen Bedingungen.
+            </p>
+            <span
+              class="inline-block text-[10px] font-semibold tracking-[0.2em] uppercase border rounded-full px-2.5 py-0.5 mt-4 text-primary border-[rgba(237,78,15,0.3)] bg-[rgba(237,78,15,0.05)]"
+            >Zuverlässigkeit</span>
+          </div>
+
+          <div
+            class="p-6 rounded-2xl border border-[rgba(237,78,15,0.1)] bg-[rgba(10,25,41,0.6)]"
+            role="listitem"
+          >
+            <div class="mb-4 p-2.5 inline-block rounded-xl bg-[rgba(237,78,15,0.08)]">
+              <svg
+                viewBox="0 0 48 48"
+                fill="none"
+                class="w-7 h-7"
+                aria-hidden="true"
+              >
+                <circle
+                  cx="24"
+                  cy="24"
+                  r="7"
+                  stroke="#ED4E0F"
+                  stroke-width="2.5"
+                />
+                <path
+                  d="M24 4v5M24 39v5M4 24h5M39 24h5M9.17 9.17l3.53 3.53M35.3 35.3l3.53 3.53M9.17 38.83l3.53-3.53M35.3 12.7l3.53-3.53"
+                  stroke="#ED4E0F"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </div>
+            <h3 class="font-heading font-bold text-white text-base mb-2.5">Intelligente Modusumschaltung</h3>
+            <p class="text-slate-muted text-sm leading-relaxed">Adaptive Moduswahl je Übertragungsrichtung: schaltet
+              automatisch
+              anhand der laufenden SNR-Rückmeldung zwischen DATAC4, DATAC3 und DATAC1 um.</p>
+            <span
+              class="inline-block text-[10px] font-semibold tracking-[0.2em] uppercase border rounded-full px-2.5 py-0.5 mt-4 text-violet border-[rgba(123,79,255,0.3)] bg-[rgba(123,79,255,0.05)]"
+            >Leistung</span>
+          </div>
+
+          <div
+            class="p-6 rounded-2xl border border-[rgba(237,78,15,0.1)] bg-[rgba(10,25,41,0.6)]"
+            role="listitem"
+          >
+            <div class="mb-4 p-2.5 inline-block rounded-xl bg-[rgba(237,78,15,0.08)]">
+              <svg
+                viewBox="0 0 48 48"
+                fill="none"
+                class="w-7 h-7"
+                aria-hidden="true"
+              >
+                <circle
+                  cx="24"
+                  cy="24"
+                  r="4"
+                  fill="#ED4E0F"
+                />
+                <path
+                  d="M14 14a14.14 14.14 0 000 20M34 14a14.14 14.14 0 010 20M8 8a22 22 0 000 32M40 8a22 22 0 010 32"
+                  stroke="#ED4E0F"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </div>
+            <h3 class="font-heading font-bold text-white text-base mb-2.5">Broadcast-Modus</h3>
+            <p class="text-slate-muted text-sm leading-relaxed">Daten gleichzeitig an viele Stationen senden — parallel
+              zu laufenden ARQ-Sitzungen. Eigenes Broadcast-Framing mit separatem TCP-Eingangsport — ein Sender, viele
+              Empfänger.</p>
+            <span
+              class="inline-block text-[10px] font-semibold tracking-[0.2em] uppercase border rounded-full px-2.5 py-0.5 mt-4 text-primary border-[rgba(237,78,15,0.3)] bg-[rgba(237,78,15,0.05)]"
+            >Reichweite</span>
+          </div>
+
+          <div
+            class="p-6 rounded-2xl border border-[rgba(237,78,15,0.1)] bg-[rgba(10,25,41,0.6)]"
+            role="listitem"
+          >
+            <div class="mb-4 p-2.5 inline-block rounded-xl bg-[rgba(237,78,15,0.08)]">
+              <svg
+                viewBox="0 0 48 48"
+                fill="none"
+                class="w-7 h-7"
+                aria-hidden="true"
+              >
+                <rect
+                  x="6"
+                  y="14"
+                  width="36"
+                  height="20"
+                  rx="4"
+                  stroke="#ED4E0F"
+                  stroke-width="2.5"
+                />
+                <path
+                  d="M16 24h16M16 19h8M16 29h12"
+                  stroke="#ED4E0F"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </div>
+            <h3 class="font-heading font-bold text-white text-base mb-2.5">VARA-TCP-kompatibel</h3>
+            <p class="text-slate-muted text-sm leading-relaxed">Direkter Ersatz für den VARA-TNC. Dank identischer Steuer- und
+              Daten-Socket-Schnittstelle
+              funktioniert Mercury sofort mit Winlink, JS8Call, VarAC, vARIM und den meisten Amateurfunk-Programmen.</p>
+            <span
+              class="inline-block text-[10px] font-semibold tracking-[0.2em] uppercase border rounded-full px-2.5 py-0.5 mt-4 text-primary border-[rgba(237,78,15,0.3)] bg-[rgba(237,78,15,0.05)]"
+            >Kompatibilität</span>
+          </div>
+
+          <div
+            class="p-6 rounded-2xl border border-[rgba(237,78,15,0.1)] bg-[rgba(10,25,41,0.6)]"
+            role="listitem"
+          >
+            <div class="mb-4 p-2.5 inline-block rounded-xl bg-[rgba(237,78,15,0.08)]">
+              <svg
+                viewBox="0 0 48 48"
+                fill="none"
+                class="w-7 h-7"
+                aria-hidden="true"
+              >
+                <rect
+                  x="6"
+                  y="10"
+                  width="36"
+                  height="24"
+                  rx="3"
+                  stroke="#ED4E0F"
+                  stroke-width="2.5"
+                />
+                <path
+                  d="M14 38h20M19 34v4M29 34v4"
+                  stroke="#ED4E0F"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+                <circle
+                  cx="24"
+                  cy="22"
+                  r="5"
+                  stroke="#ED4E0F"
+                  stroke-width="2"
+                />
+              </svg>
+            </div>
+            <h3 class="font-heading font-bold text-white text-base mb-2.5">Plattformübergreifend</h3>
+            <p class="text-slate-muted text-sm leading-relaxed">Native Programme für Linux (AMD64 &amp; ARM64 / Raspberry
+              Pi)
+              und Windows. Audio-Backends ALSA, PulseAudio und WASAPI. Läuft auf jeder Hardware mit Soundkarte.</p>
+            <span
+              class="inline-block text-[10px] font-semibold tracking-[0.2em] uppercase border rounded-full px-2.5 py-0.5 mt-4 text-violet border-[rgba(123,79,255,0.3)] bg-[rgba(123,79,255,0.05)]"
+            >Portabilität</span>
+          </div>
+
+          <div
+            class="p-6 rounded-2xl border border-[rgba(237,78,15,0.1)] bg-[rgba(10,25,41,0.6)]"
+            role="listitem"
+          >
+            <div class="mb-4 p-2.5 inline-block rounded-xl bg-[rgba(237,78,15,0.08)]">
+              <svg
+                viewBox="0 0 48 48"
+                fill="none"
+                class="w-7 h-7"
+                aria-hidden="true"
+              >
+                <path
+                  d="M10 34l8-20 6 14 4-8 4 8 6-14"
+                  stroke="#ED4E0F"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M6 38h36"
+                  stroke="#ED4E0F"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </div>
+            <h3 class="font-heading font-bold text-white text-base mb-2.5">Geräteunabhängig</h3>
+            <p class="text-slate-muted text-sm leading-relaxed">Funktioniert über Hamlib mit praktisch jedem Amateur- oder
+              kommerziellen KW-Funkgerät — Icom,
+              Yaesu, Kenwood und viele mehr. Automatische PTT-Tastung.
+            </p>
+            <span
+              class="inline-block text-[10px] font-semibold tracking-[0.2em] uppercase border rounded-full px-2.5 py-0.5 mt-4 text-primary border-[rgba(237,78,15,0.3)] bg-[rgba(237,78,15,0.05)]"
+            >Flexibilität</span>
+          </div>
+
+          <div
+            class="p-6 rounded-2xl border border-[rgba(237,78,15,0.1)] bg-[rgba(10,25,41,0.6)]"
+            role="listitem"
+          >
+            <div class="mb-4 p-2.5 inline-block rounded-xl bg-[rgba(237,78,15,0.08)]">
+              <svg
+                viewBox="0 0 48 48"
+                fill="none"
+                class="w-7 h-7"
+                aria-hidden="true"
+              >
+                <path
+                  d="M24 8v8M24 32v8M8 24h8M32 24h8M12 12l5.66 5.66M30.34 30.34l5.66 5.66M12 36l5.66-5.66M30.34 17.66l5.66-5.66"
+                  stroke="#ED4E0F"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+                <circle
+                  cx="24"
+                  cy="24"
+                  r="6"
+                  stroke="#ED4E0F"
+                  stroke-width="2.5"
+                />
+              </svg>
+            </div>
+            <h3 class="font-heading font-bold text-white text-base mb-2.5">FreeDV als Bitübertragungsschicht</h3>
+            <p class="text-slate-muted text-sm leading-relaxed">Basiert auf den praxiserprobten digitalen FreeDV-Datenmodi.
+              Ein Modus-Pool vermeidet die Neuinitialisierung des Codecs — für den schnellstmöglichen Verbindungsaufbau.</p>
+            <span
+              class="inline-block text-[10px] font-semibold tracking-[0.2em] uppercase border rounded-full px-2.5 py-0.5 mt-4 text-primary border-[rgba(237,78,15,0.3)] bg-[rgba(237,78,15,0.05)]"
+            >Bewährte Technik</span>
+          </div>
+
+          <div
+            class="p-6 rounded-2xl border border-[rgba(237,78,15,0.1)] bg-[rgba(10,25,41,0.6)]"
+            role="listitem"
+          >
+            <div class="mb-4 p-2.5 inline-block rounded-xl bg-[rgba(237,78,15,0.08)]">
+              <svg
+                viewBox="0 0 48 48"
+                fill="none"
+                class="w-7 h-7"
+                aria-hidden="true"
+              >
+                <path
+                  d="M24 6a18 18 0 100 36A18 18 0 0024 6z"
+                  stroke="#ED4E0F"
+                  stroke-width="2.5"
+                />
+                <path
+                  d="M24 6C14 14 14 34 24 42M24 6c10 8 10 28 0 36M6 24h36"
+                  stroke="#ED4E0F"
+                  stroke-width="2"
+                />
+              </svg>
+            </div>
+            <h3 class="font-heading font-bold text-white text-base mb-2.5">Open Source unter GPL-3.0</h3>
+            <p class="text-slate-muted text-sm leading-relaxed">Vollständiger Quellcode veröffentlicht. Keine Lizenzgebühren.
+              Prüfen Sie
+              jede Zeile, forken, erweitern und einsetzen Sie es. Entwicklung durch die Community.</p>
+            <span
+              class="inline-block text-[10px] font-semibold tracking-[0.2em] uppercase border rounded-full px-2.5 py-0.5 mt-4 text-violet border-[rgba(123,79,255,0.3)] bg-[rgba(123,79,255,0.05)]"
+            >Freiheit</span>
+          </div>
+
+        </div>
+      </div>
+    </section>
+    <!-- ══════════════════════════ HOW IT WORKS ═══════════════════════════ -->
+    <section
+      id="how-it-works"
+      class="section-padding bg-navy"
+      aria-labelledby="how-heading"
+    >
+      <div class="max-w-6xl mx-auto px-6">
+
+        <div class="text-center mb-16">
+          <span
+            class="inline-block text-primary text-xs font-semibold tracking-[0.25em] uppercase border border-[rgba(237,78,15,0.25)] bg-[rgba(237,78,15,0.05)] rounded-full px-4 py-1.5 mb-5"
+          >
+            So funktioniert’s
+          </span>
+          <h2
+            id="how-heading"
+            class="font-heading font-black text-white mb-5"
+            style="font-size: clamp(2rem, 5vw, 3.5rem);"
+          >
+            Startklar in <span class="text-primary">drei Schritten</span>
+          </h2>
+          <p class="text-slate-muted max-w-xl mx-auto leading-relaxed">
+            Mercury ist auf Einfachheit ausgelegt — ohne Abstriche bei Bedienbarkeit oder Leistung.
+          </p>
+        </div>
+
+        <div
+          class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-14"
+          role="list"
+          aria-label="Einrichtungsschritte"
+        >
+
+          <div
+            class="flex flex-col items-center text-center"
+            role="listitem"
+          >
+            <div
+              class="w-20 h-20 rounded-full border-2 border-[rgba(237,78,15,0.4)] bg-navy flex items-center justify-center mb-6"
+            >
+              <span class="text-[25px]">1</span>
+            </div>
+            <div class="p-7 rounded-2xl border border-[rgba(237,78,15,0.12)] bg-[rgba(10,25,41,0.5)] w-full">
+              <span class="font-mono text-[rgba(237,78,15,0.4)] text-xs font-bold tracking-widest mb-3 block">SCHRITT
+                01</span>
+              <h3 class="font-heading font-bold text-white text-xl mb-3">KW-Funkgerät anschließen</h3>
+              <p class="text-slate-muted text-sm leading-relaxed mb-5">Verbinden Sie Ihren KW-Transceiver über ein
+                Soundkarten-Interface (SignaLink, Rigblaster oder eingebaut) mit Ihrem Computer. Mercury unterstützt jedes Gerät, das Hamlib unterstützt
+                — Tausende Modelle von Icom, Yaesu, Kenwood und weiteren Herstellern.</p>
+              <div
+                class="inline-flex items-center gap-2 text-xs text-primary font-mono bg-[rgba(237,78,15,0.05)] border border-[rgba(237,78,15,0.15)] rounded-full px-3 py-1"
+              >
+                <span
+                  class="w-1.5 h-1.5 rounded-full bg-primary"
+                  aria-hidden="true"
+                ></span>
+                USB-C / Seriell / Audio-Interface
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="flex flex-col items-center text-center"
+            role="listitem"
+          >
+            <div
+              class="w-20 h-20 rounded-full border-2 border-[rgba(237,78,15,0.4)] bg-navy flex items-center justify-center mb-6"
+            >
+              <span class="text-[25px]">2</span>
+            </div>
+            <div class="p-7 rounded-2xl border border-[rgba(237,78,15,0.12)] bg-[rgba(10,25,41,0.5)] w-full">
+              <span class="font-mono text-[rgba(237,78,15,0.4)] text-xs font-bold tracking-widest mb-3 block">SCHRITT
+                02</span>
+              <h3 class="font-heading font-bold text-white text-xl mb-3">Mercury installieren &amp; einrichten</h3>
+              <p class="text-slate-muted text-sm leading-relaxed mb-5">Installieren Sie Mercury als Debian-Paket, kompilieren Sie es aus dem
+                Quellcode oder laden Sie das Windows-ZIP herunter. In einer einfachen INI-Datei tragen Sie Rufzeichen, Audiogeräte
+                und Funkgerätemodell ein. Das ist alles.</p>
+              <div
+                class="inline-flex items-center gap-2 text-xs text-primary font-mono bg-[rgba(237,78,15,0.05)] border border-[rgba(237,78,15,0.15)] rounded-full px-3 py-1"
+              >
+                <span
+                  class="w-1.5 h-1.5 rounded-full bg-primary"
+                  aria-hidden="true"
+                ></span>
+                Linux, Windows, Raspberry Pi
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="flex flex-col items-center text-center"
+            role="listitem"
+          >
+            <div
+              class="w-20 h-20 rounded-full border-2 border-[rgba(237,78,15,0.4)] bg-navy flex items-center justify-center mb-6"
+            >
+              <span class="text-[25px]">3</span>
+            </div>
+            <div class="p-7 rounded-2xl border border-[rgba(237,78,15,0.12)] bg-[rgba(10,25,41,0.5)] w-full">
+              <span class="font-mono text-[rgba(237,78,15,0.4)] text-xs font-bold tracking-widest mb-3 block">SCHRITT
+                03</span>
+              <h3 class="font-heading font-bold text-white text-xl mb-3">Funkbetrieb aufnehmen</h3>
+              <p class="text-slate-muted text-sm leading-relaxed mb-5">Mercury stellt eine VARA-kompatible TCP-Schnittstelle bereit.
+                Verbinden Sie Winlink Express, JS8Call oder jede ARQ-fähige Anwendung. Oder nutzen Sie Mercury direkt, um Dateien, E-Mails
+                und Daten über Tausende von Kilometern zu übertragen.</p>
+              <div
+                class="inline-flex items-center gap-2 text-xs text-primary font-mono bg-[rgba(237,78,15,0.05)] border border-[rgba(237,78,15,0.15)] rounded-full px-3 py-1"
+              >
+                <span
+                  class="w-1.5 h-1.5 rounded-full bg-primary"
+                  aria-hidden="true"
+                ></span>
+                Winlink, JS8Call, VarAC, vARIM, eigene Anwendungen
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="text-center">
+          <p class="text-slate-muted mb-6 text-sm">Bereit? Folgen Sie unserer ausführlichen Installationsanleitung.</p>
+          <a
+            href="#get-started"
+            class="inline-flex items-center gap-2 border border-[rgba(237,78,15,0.3)] hover:border-primary text-primary hover:text-white font-semibold px-7 py-3 rounded-xl text-sm"
+          >
+            Zur Installationsanleitung
+            <svg
+              class="w-4 h-4"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              aria-hidden="true"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M19 9l-7 7-7-7"
+              />
+            </svg>
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ══════════════════════════ TESTIMONIALS ═══════════════════════════ -->
+    <section
+      id="testimonials"
+      class="section-padding bg-space"
+      aria-labelledby="testimonials-heading"
+    >
+      <div class="max-w-5xl mx-auto px-6">
+
+        <div class="text-center mb-14">
+          <span
+            class="inline-block text-primary text-xs font-semibold tracking-[0.25em] uppercase border border-[rgba(237,78,15,0.25)] bg-[rgba(237,78,15,0.05)] rounded-full px-4 py-1.5 mb-5"
+          >
+            Stimmen
+          </span>
+          <h2
+            id="testimonials-heading"
+            class="font-heading font-black text-white"
+            style="font-size: clamp(2rem, 5vw, 3.5rem);"
+          >
+            Geschätzt von <span class="text-primary">führenden Experten</span>
+          </h2>
+        </div>
+
+        <!-- Testimonial 0 (FreeDV) -->
+        <div
+          id="testimonial-0"
+          class="testimonial-panel active rounded-3xl border border-[rgba(237,78,15,0.2)] bg-[rgba(237,78,15,0.05)] p-10 md:p-14 mb-8"
+        >
+          <blockquote>
+            <p class="text-slate-text text-lg md:text-xl leading-relaxed mb-10 italic">
+              „Es freut mich sehr, dass Rhizomatica die FreeDV-Datenmodi zusammen mit einem eigenen ARQ-Protokoll
+              einsetzt, um Daten über KW-Kanäle mit niedrigem SNR zu übertragen. Es ist großartig zu sehen, wie Rhizomatica
+              diese Wellenformen aufgreift und Open Source im KW-Datenfunk weiter verbreitet.“
+            </p>
+          </blockquote>
+          <div class="flex items-center gap-4">
+            <div
+              class="w-12 h-12 rounded-full bg-[rgba(237,78,15,0.15)] border border-[rgba(237,78,15,0.2)] flex items-center justify-center font-heading font-bold text-primary text-sm"
+              aria-hidden="true"
+            >DR</div>
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="font-heading font-bold text-white text-base">David Rowe</span>
+                <span
+                  class="font-mono text-xs text-primary border border-[rgba(237,78,15,0.2)] rounded px-2 py-0.5">VK5DGR</span>
+              </div>
+              <div class="text-slate-muted text-sm">Erfinder von Codec 2 &amp; FreeDV</div>
+              <div
+                class="text-slate-muted text-xs"
+                style="opacity:0.6"
+              >Pionier des quelloffenen Digitalfunks</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 1 -->
+        <div
+          id="testimonial-1"
+          class="testimonial-panel rounded-3xl border border-[rgba(237,78,15,0.2)] bg-[rgba(237,78,15,0.05)] p-10 md:p-14 mb-8"
+        >
+          <blockquote>
+            <p class="text-slate-text text-lg md:text-xl leading-relaxed mb-10 italic">
+              „Rhizomatica hat nicht nur ein vollständig quelloffenes Software-Modem entwickelt, sondern dies auch getan,
+              um Gemeinschaften zu stärken, die eine eigene Kommunikationsinfrastruktur benötigen. Wir sind stolz darauf,
+              Rhizomatica bei dieser Arbeit unterstützt zu haben, und freuen uns sehr, dass es nun der Amateurfunk-Community
+              und allen weltweit zur Verfügung steht, die KW für kritische Kommunikation nutzen.“
+            </p>
+          </blockquote>
+          <div class="flex items-center gap-4">
+            <div
+              class="w-12 h-12 rounded-full bg-[rgba(237,78,15,0.15)] border border-[rgba(237,78,15,0.2)] flex items-center justify-center font-heading font-bold text-primary text-sm"
+              aria-hidden="true"
+            >RS</div>
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="font-heading font-bold text-white text-base">Rosy Schechter</span>
+                <span
+                  class="font-mono text-xs text-primary border border-[rgba(237,78,15,0.2)] rounded px-2 py-0.5">KJ7RYV</span>
+              </div>
+              <div class="text-slate-muted text-sm">Geschäftsführerin, ARDC</div>
+              <div
+                class="text-slate-muted text-xs"
+                style="opacity:0.6"
+              >Amateur Radio Digital Communications</div>
+            </div>
+          </div>
+        </div>
+
+        <div
+          id="testimonial-2"
+          class="testimonial-panel rounded-3xl border border-[rgba(237,78,15,0.2)] bg-[rgba(237,78,15,0.05)] p-10 md:p-14 mb-8"
+        >
+          <blockquote>
+            <p class="text-slate-text text-lg md:text-xl leading-relaxed mb-10 italic">
+              „Diese Entwicklung ist ein großer Schritt in der Evolution des Datenfunks im Amateurfunk. Mercury bietet
+              nun ein
+              durchdachtes Datenübertragungssystem für die Kurzwellenbänder des Amateurfunks … Die eigentliche
+              Bedeutung von Mercury
+              liegt jedoch darin, dass es ein Open-Source-Projekt ist und bereits auf Linux portiert wurde. Vor Mercury
+              waren quelloffene
+              Datenfunksysteme für KW meist leistungsschwächer und wenig robust, etwa 300-bps-Packet-Radio mit
+              Audio Frequency
+              Shift Keying (AFSK) … Ich begrüße die kluge Entscheidung der Mercury-Entwickler, das von FreeDV entwickelte
+              und erprobte
+              OFDM-Subsystem (Orthogonal Frequency Division Multiplexing) einzusetzen … Ich hoffe …
+              erwarte … dass
+              Mercury eines Tages zur wichtigsten Datenbetriebsart auf den KW-Amateurfunkbändern wird.“
+            </p>
+          </blockquote>
+          <div class="flex items-center gap-4">
+            <div
+              class="w-12 h-12 rounded-full bg-[rgba(237,78,15,0.15)] border border-[rgba(237,78,15,0.2)] flex items-center justify-center font-heading font-bold text-primary text-sm"
+              aria-hidden="true"
+            >DR</div>
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="font-heading font-bold text-white text-base">Steve Stroh</span>
+                <span
+                  class="font-mono text-xs text-primary border border-[rgba(237,78,15,0.2)] rounded px-2 py-0.5">N8GNJ</span>
+              </div>
+              <div class="text-slate-muted text-sm">Herausgeber</div>
+              <div
+                class="text-slate-muted text-xs"
+                style="opacity:0.6"
+              >Zero Retries</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Navigation -->
+        <div
+          class="flex items-center justify-center gap-3 mb-6"
+          role="tablist"
+          aria-label="Stimmen-Navigation"
+        >
+          <button
+            onclick="showTestimonial(0)"
+            id="dot-0"
+            class="w-8 h-2.5 bg-primary rounded-full"
+            role="tab"
+            aria-selected="true"
+            aria-label="Stimme anzeigen von David Rowe"
+          ></button>
+          <button
+            onclick="showTestimonial(1)"
+            id="dot-1"
+            class="w-2.5 h-2.5 bg-slate-muted rounded-full"
+            style="opacity:0.3"
+            role="tab"
+            aria-selected="false"
+            aria-label="Stimme anzeigen von Rosy Schechter"
+          ></button>
+          <button
+            onclick="showTestimonial(2)"
+            id="dot-2"
+            class="w-2.5 h-2.5 bg-slate-muted rounded-full"
+            style="opacity:0.3"
+            role="tab"
+            aria-selected="false"
+            aria-label="Stimme anzeigen von Steve Stroh"
+          ></button>
+        </div>
+        <div class="flex items-center justify-center gap-8">
+          <button
+            onclick="showTestimonial(0)"
+            id="name-0"
+            class="text-sm font-medium text-primary"
+          >David Rowe</button>
+          <button
+            onclick="showTestimonial(1)"
+            id="name-1"
+            class="text-sm font-medium text-slate-muted hover:text-slate-text"
+          >Rosy Schechter</button>
+          <button
+            onclick="showTestimonial(2)"
+            id="name-2"
+            class="text-sm font-medium text-slate-muted hover:text-slate-text"
+          >Steve Stroh </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ══════════════════════════ OPEN SOURCE ════════════════════════════ -->
+    <section
+      id="open-source"
+      class="section-padding bg-navy grid-bg"
+      aria-labelledby="os-heading"
+    >
+      <div class="max-w-6xl mx-auto px-6">
+
+        <div class="text-center mb-14">
+          <span
+            class="inline-block text-violet text-xs font-semibold tracking-[0.25em] uppercase border border-[rgba(123,79,255,0.25)] bg-[rgba(123,79,255,0.05)] rounded-full px-4 py-1.5 mb-5"
+          >
+            Open Source
+          </span>
+          <h2
+            id="os-heading"
+            class="font-heading font-black text-white mb-5"
+            style="font-size: clamp(2rem, 5vw, 3.5rem);"
+          >
+            Für die Menschen gemacht, <span class="text-violet">nicht für Profit</span>
+          </h2>
+          <p class="text-slate-muted max-w-2xl mx-auto leading-relaxed">
+            Rhizomatica ist gemeinnützig. Mercury ist ein Gemeingut. Kommunikation ist ein Menschenrecht — deshalb müssen
+            die Werkzeuge offen und frei sein und dürfen sich nicht monopolisieren lassen.
+          </p>
+        </div>
+
+        <div
+          class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-12"
+          role="list"
+        >
+          <div
+            class="p-6 rounded-2xl border border-[rgba(123,79,255,0.15)] bg-[rgba(123,79,255,0.04)]"
+            role="listitem"
+          >
+            <div
+              class="text-3xl mb-4"
+              aria-hidden="true"
+            >🔓</div>
+            <h3 class="font-heading font-bold text-white text-base mb-2">Keine Herstellerbindung</h3>
+            <p class="text-slate-muted text-sm leading-relaxed">GPL-3.0 bedeutet: Ihr Kommunikations-Stack gehört Ihnen. Setzen Sie
+              ihn ein, ändern Sie ihn, teilen Sie ihn. Kein Abonnement nötig. </p>
+          </div>
+          <div
+            class="p-6 rounded-2xl border border-[rgba(123,79,255,0.15)] bg-[rgba(123,79,255,0.04)]"
+            role="listitem"
+          >
+            <div
+              class="text-3xl mb-4"
+              aria-hidden="true"
+            >🔍</div>
+            <h3 class="font-heading font-bold text-white text-base mb-2">Vollständig überprüfbar</h3>
+            <p class="text-slate-muted text-sm leading-relaxed">Jede Codezeile ist öffentlich. Sicherheitsforscher,
+              Behörden und Gemeinschaften können genau nachprüfen, was Mercury tut.</p>
+          </div>
+          <div
+            class="p-6 rounded-2xl border border-[rgba(123,79,255,0.15)] bg-[rgba(123,79,255,0.04)]"
+            role="listitem"
+          >
+            <div
+              class="text-3xl mb-4"
+              aria-hidden="true"
+            >🌱</div>
+            <h3 class="font-heading font-bold text-white text-base mb-2">Von der Community getragen</h3>
+            <p class="text-slate-muted text-sm leading-relaxed">Entwickelt von Rhizomatica mit Beiträgen von Funkbegeisterten,
+              Forschenden und humanitären Helfern weltweit. Auch Sie können mitmachen. Über die Jahre großzügig
+              von ARDC gefördert.</p>
+          </div>
+          <div
+            class="p-6 rounded-2xl border border-[rgba(123,79,255,0.15)] bg-[rgba(123,79,255,0.04)]"
+            role="listitem"
+          >
+            <div
+              class="text-3xl mb-4"
+              aria-hidden="true"
+            >♾️</div>
+            <h3 class="font-heading font-bold text-white text-base mb-2">Auf Langlebigkeit ausgelegt</h3>
+            <p class="text-slate-muted text-sm leading-relaxed">Offene Standards (FreeDV, Hamlib) sorgen dafür, dass Mercury
+              heute und morgen funktioniert.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+          <div class="p-8 rounded-2xl border border-[rgba(237,78,15,0.2)] bg-[rgba(237,78,15,0.03)]">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-10 h-10 rounded-xl bg-[rgba(237,78,15,0.1)] flex items-center justify-center">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  class="w-5 h-5"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15v-4H7l5-8v4h4l-5 8z"
+                    fill="#ED4E0F"
+                  />
+                </svg>
+              </div>
+              <div>
+                <div class="font-heading font-bold text-white text-base">GPL-3.0-Lizenz</div>
+                <div class="text-slate-muted text-xs">Starker Schutz der Offenheit</div>
+              </div>
+            </div>
+            <p class="text-slate-muted text-sm leading-relaxed mb-5">Mercury steht unter der GNU General Public
+              License v3.0. Sie garantiert Ihnen die Freiheit, die Software zu untersuchen, weiterzugeben und zu verändern — und stellt sicher, dass diese
+              Freiheiten für alle erhalten bleiben.</p>
+            <a
+              href="https://github.com/Rhizomatica/mercury/blob/mercuryv2/LICENSE"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 text-primary text-sm font-medium hover:underline"
+            >
+              Lizenz lesen
+              <svg
+                class="w-4 h-4"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                aria-hidden="true"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
+                />
+              </svg>
+            </a>
+          </div>
+
+          <div class="p-8 rounded-2xl border border-[rgba(123,79,255,0.2)] bg-[rgba(123,79,255,0.03)]">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-10 h-10 rounded-xl bg-[rgba(123,79,255,0.1)] flex items-center justify-center">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  class="w-5 h-5"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8zM23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"
+                    stroke="#7B4FFF"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <div>
+                <!-- <div class="font-heading font-bold text-white text-base"></div> -->
+                <div class="text-slate-muted text-xs">Amateur Radio Digital Communications</div>
+              </div>
+            </div>
+            <p class="text-slate-muted text-sm leading-relaxed mb-5">Die Entwicklung von Mercury wurde von ARDC gefördert — einer
+              Stiftung, die sich der Förderung offener, digitaler Funkkommunikation widmet. </p>
+            <div class="flex flex-wrap gap-4">
+
+              <a
+                href="https://www.ardc.net/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 text-violet text-sm font-medium hover:underline"
+              >
+                Zur ARDC-Stiftung
+                <svg
+                  class="w-4 h-4"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  aria-hidden="true"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
+                  />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════ GET STARTED ════════════════════════════ -->
+    <section
+      id="get-started"
+      class="section-padding bg-space"
+      aria-labelledby="gs-heading"
+    >
+      <div class="max-w-5xl mx-auto px-6">
+
+        <div class="text-center mb-12">
+          <span
+            class="inline-block text-primary text-xs font-semibold tracking-[0.25em] uppercase border border-[rgba(237,78,15,0.25)] bg-[rgba(237,78,15,0.05)] rounded-full px-4 py-1.5 mb-5"
+          >
+            Loslegen
+          </span>
+          <h2
+            id="gs-heading"
+            class="font-heading font-black text-white mb-5"
+            style="font-size: clamp(2rem, 5vw, 3.5rem);"
+          >
+            Mercury in <span class="text-primary">wenigen Minuten</span> installieren
+          </h2>
+          <p class="text-slate-muted max-w-xl mx-auto leading-relaxed">
+            Wählen Sie Ihre Plattform und folgen Sie den Schritten. Die vollständige Dokumentation (auf Englisch) finden Sie unter
+            <a
+              href="https://rhizomatica.github.io/mercury/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-primary hover:underline"
+            >rhizomatica.github.io/mercury</a>.
+          </p>
+        </div>
+
+        <!-- Tab bar -->
+        <div
+          class="flex flex-wrap gap-2 justify-center mb-8"
+          role="tablist"
+          aria-label="Plattformauswahl"
+        >
+          <button
+            onclick="switchTab('linux')"
+            id="tab-linux"
+            class="flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold bg-primary text-black hover:bg-primary-dark"
+            role="tab"
+            aria-selected="true"
+          >🐧 Linux (Make)</button>
+          <button
+            onclick="switchTab('debian')"
+            id="tab-debian"
+            class="flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold border border-[rgba(237,78,15,0.2)] text-slate-muted hover:text-primary hover:bg-[rgba(237,78,15,0.1)] hover:border-[rgba(237,78,15,0.4)]"
+            role="tab"
+            aria-selected="false"
+          >📦 Debian-Paket</button>
+          <button
+            onclick="switchTab('windows')"
+            id="tab-windows"
+            class="flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold border border-[rgba(237,78,15,0.2)] text-slate-muted hover:text-primary hover:bg-[rgba(237,78,15,0.1)] hover:border-[rgba(237,78,15,0.4)]"
+            role="tab"
+            aria-selected="false"
+          >🪟 Windows (ZIP)</button>
+          <button
+            onclick="switchTab('windows-installer')"
+            id="tab-windows-installer"
+            class="flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold border border-[rgba(237,78,15,0.2)] text-slate-muted hover:text-primary hover:bg-[rgba(237,78,15,0.1)] hover:border-[rgba(237,78,15,0.4)]"
+            role="tab"
+            aria-selected="false"
+          >💿 Windows (Installer)</button>
+          <button
+            onclick="switchTab('source')"
+            id="tab-source"
+            class="flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold border border-[rgba(237,78,15,0.2)] text-slate-muted hover:text-primary hover:bg-[rgba(237,78,15,0.1)] hover:border-[rgba(237,78,15,0.4)]"
+            role="tab"
+            aria-selected="false"
+          >⚙️ Aus dem Quellcode</button>
+        </div>
+
+        <!-- Linux tab -->
+        <div
+          id="panel-linux"
+          class="tab-panel active space-y-4"
+        >
+          <div class="rounded-2xl border border-[rgba(237,78,15,0.12)] bg-navy overflow-hidden">
+            <div
+              class="flex items-center gap-3 px-5 py-3 bg-[rgba(237,78,15,0.05)] border-b border-[rgba(237,78,15,0.1)]"
+            >
+              <span
+                class="w-6 h-6 rounded-full bg-primary text-black text-xs font-black flex items-center justify-center"
+              >1</span>
+              <span class="text-slate-text text-sm font-semibold">Abhängigkeiten installieren</span>
+            </div>
+            <div class="code-block p-5">
+              <div><span class="text-primary select-none">$ </span><span class="text-slate-text">sudo apt-get update
+                  &amp;&amp; sudo apt-get install \</span></div>
+              <div><span
+                  class="text-slate-text"
+                  style="opacity:0.8"
+                > libasound2-dev libpulse-dev libhamlib-dev make git</span></div>
+            </div>
+          </div>
+          <div class="rounded-2xl border border-[rgba(237,78,15,0.12)] bg-navy overflow-hidden">
+            <div
+              class="flex items-center gap-3 px-5 py-3 bg-[rgba(237,78,15,0.05)] border-b border-[rgba(237,78,15,0.1)]"
+            >
+              <span
+                class="w-6 h-6 rounded-full bg-primary text-black text-xs font-black flex items-center justify-center"
+              >2</span>
+              <span class="text-slate-text text-sm font-semibold">Klonen &amp; kompilieren</span>
+            </div>
+            <div class="code-block p-5">
+              <div><span class="text-primary select-none">$ </span><span class="text-slate-text">git clone
+                  https://github.com/Rhizomatica/mercury.git</span></div>
+              <div><span class="text-primary select-none">$ </span><span class="text-slate-text">cd mercury &amp;&amp;
+                  make</span></div>
+              <div><span class="text-primary select-none">$ </span><span class="text-slate-text">sudo make
+                  install</span></div>
+            </div>
+          </div>
+          <div class="rounded-2xl border border-[rgba(237,78,15,0.12)] bg-navy overflow-hidden">
+            <div
+              class="flex items-center gap-3 px-5 py-3 bg-[rgba(237,78,15,0.05)] border-b border-[rgba(237,78,15,0.1)]"
+            >
+              <span
+                class="w-6 h-6 rounded-full bg-primary text-black text-xs font-black flex items-center justify-center"
+              >3</span>
+              <span class="text-slate-text text-sm font-semibold">Einrichten &amp; starten</span>
+            </div>
+            <div class="code-block p-5">
+              <div><span class="text-primary select-none">$ </span><span class="text-slate-text">cp mercury.ini.example
+                  mercury.ini</span></div>
+              <div><span
+                  class="text-slate-muted"
+                  style="opacity:0.6"
+                ># mercury.ini mit Rufzeichen und Audiogeräten anpassen</span></div>
+              <div><span class="text-primary select-none">$ </span><span class="text-slate-text">mercury -z # Verfügbare
+                  Soundkarten anzeigen</span></div>
+              <div><span class="text-primary select-none">$ </span><span class="text-slate-text">mercury -l # Verfügbare
+                  Modem-Modi anzeigen</span></div>
+              <div><span class="text-primary select-none">$ </span><span class="text-slate-text">mercury # Mercury
+                  starten</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Debian tab -->
+        <div
+          id="panel-debian"
+          class="tab-panel space-y-4"
+        >
+          <div class="rounded-2xl border border-[rgba(237,78,15,0.12)] bg-navy overflow-hidden">
+            <div
+              class="flex items-center gap-3 px-5 py-3 bg-[rgba(237,78,15,0.05)] border-b border-[rgba(237,78,15,0.1)]"
+            >
+              <span
+                class="w-6 h-6 rounded-full bg-primary text-black text-xs font-black flex items-center justify-center"
+              >1</span>
+              <span class="text-slate-text text-sm font-semibold">Repository-Schlüssel hinzufügen</span>
+            </div>
+            <div class="code-block p-5">
+              <div><span class="text-primary select-none">$ </span><span class="text-slate-text">wget
+                  --no-check-certificate -qO- \</span></div>
+              <div><span
+                  class="text-slate-text"
+                  style="opacity:0.8"
+                > https://debian.hermes.radio/hermes/hermes.key | \</span></div>
+              <div><span
+                  class="text-slate-text"
+                  style="opacity:0.8"
+                > gpg --dearmor -o - | \</span></div>
+              <div><span
+                  class="text-slate-text"
+                  style="opacity:0.8"
+                > sudo tee /etc/apt/trusted.gpg.d/hermes.gpg &gt; /dev/null</span></div>
+            </div>
+          </div>
+          <div class="rounded-2xl border border-[rgba(237,78,15,0.12)] bg-navy overflow-hidden">
+            <div
+              class="flex items-center gap-3 px-5 py-3 bg-[rgba(237,78,15,0.05)] border-b border-[rgba(237,78,15,0.1)]"
+            >
+              <span
+                class="w-6 h-6 rounded-full bg-primary text-black text-xs font-black flex items-center justify-center"
+              >2</span>
+              <span class="text-slate-text text-sm font-semibold">Paketquelle hinzufügen (AMD64)</span>
+            </div>
+            <div class="code-block p-5">
+              <div><span class="text-primary select-none">$ </span><span class="text-slate-text">echo 'deb [arch=amd64]
+                  http://debian.hermes.radio/hermes trixie main' | \</span></div>
+              <div><span
+                  class="text-slate-text"
+                  style="opacity:0.8"
+                > sudo tee /etc/apt/sources.list.d/hermes.list</span></div>
+              <div><span
+                  class="text-slate-muted"
+                  style="opacity:0.6"
+                ># Für ARM64 (Raspberry Pi) amd64 durch arm64 ersetzen</span></div>
+            </div>
+          </div>
+          <div class="rounded-2xl border border-[rgba(237,78,15,0.12)] bg-navy overflow-hidden">
+            <div
+              class="flex items-center gap-3 px-5 py-3 bg-[rgba(237,78,15,0.05)] border-b border-[rgba(237,78,15,0.1)]"
+            >
+              <span
+                class="w-6 h-6 rounded-full bg-primary text-black text-xs font-black flex items-center justify-center"
+              >3</span>
+              <span class="text-slate-text text-sm font-semibold">Mercury installieren</span>
+            </div>
+            <div class="code-block p-5">
+              <div><span class="text-primary select-none">$ </span><span class="text-slate-text">sudo apt-get
+                  update</span></div>
+              <div><span class="text-primary select-none">$ </span><span class="text-slate-text">sudo apt-get install
+                  mercury</span></div>
+              <div><span class="text-primary select-none">$ </span><span class="text-slate-text">mercury -V #
+                  Installation prüfen</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Windows tab (ZIP) -->        <div
+          id="panel-windows"
+          class="tab-panel space-y-4"
+        >
+          <div class="rounded-2xl border border-[rgba(237,78,15,0.12)] bg-navy overflow-hidden">
+            <div
+              class="flex items-center gap-3 px-5 py-3 bg-[rgba(237,78,15,0.05)] border-b border-[rgba(237,78,15,0.1)]"
+            >
+              <span
+                class="w-6 h-6 rounded-full bg-primary text-black text-xs font-black flex items-center justify-center"
+              >1</span>
+              <span class="text-slate-text text-sm font-semibold">ZIP herunterladen</span>
+            </div>
+            <div class="code-block p-5">
+              <div><span
+                  class="text-slate-muted"
+                  style="opacity:0.6"
+                ># 1. Release-Seite aufrufen:</span></div>
+              <div><span
+                  class="text-slate-muted"
+                  style="opacity:0.6"
+                ># https://github.com/Rhizomatica/mercury/releases</span></div>
+              <div><span
+                  class="text-slate-muted"
+                  style="opacity:0.6"
+                ># 2. Neuestes Windows-ZIP-Paket herunterladen</span></div>
+              <div><span
+                  class="text-slate-muted"
+                  style="opacity:0.6"
+                ># 3. In ein Verzeichnis Ihrer Wahl entpacken</span></div>
+            </div>
+          </div>
+          <div class="rounded-2xl border border-[rgba(237,78,15,0.12)] bg-navy overflow-hidden">
+            <div
+              class="flex items-center gap-3 px-5 py-3 bg-[rgba(237,78,15,0.05)] border-b border-[rgba(237,78,15,0.1)]"
+            >
+              <span
+                class="w-6 h-6 rounded-full bg-primary text-black text-xs font-black flex items-center justify-center"
+              >2</span>
+              <span class="text-slate-text text-sm font-semibold">Einrichten &amp; starten</span>
+            </div>
+            <div class="code-block p-5">
+              <div><span
+                  class="text-slate-muted"
+                  style="opacity:0.6"
+                ># Konfigurationsdatei kopieren und bearbeiten:</span></div>
+              <div><span class="text-primary select-none">$ </span><span class="text-slate-text">copy
+                  mercury.ini.example mercury.ini</span></div>
+              <div><span
+                  class="text-slate-muted"
+                  style="opacity:0.6"
+                ># mercury.ini mit einem Texteditor Ihrer Wahl bearbeiten</span></div>
+              <div><span
+                  class="text-slate-muted"
+                  style="opacity:0.6"
+                ># mercury.exe per Doppelklick starten</span></div>
+            </div>
+          </div>
+          <div class="rounded-2xl border border-[rgba(237,78,15,0.12)] bg-navy overflow-hidden">
+            <div
+              class="flex items-center gap-3 px-5 py-3 bg-[rgba(237,78,15,0.05)] border-b border-[rgba(237,78,15,0.1)]"
+            >
+              <span
+                class="w-6 h-6 rounded-full bg-primary text-black text-xs font-black flex items-center justify-center"
+              >3</span>
+              <span class="text-slate-text text-sm font-semibold">Anwendung verbinden</span>
+            </div>
+            <div class="code-block p-5">
+              <div><span
+                  class="text-slate-muted"
+                  style="opacity:0.6"
+                ># Mercury stellt einen VARA-kompatiblen TCP-TNC bereit:</span></div>
+              <div><span
+                  class="text-slate-muted"
+                  style="opacity:0.6"
+                ># ARQ-Steuerung: localhost:8300</span></div>
+              <div><span
+                  class="text-slate-muted"
+                  style="opacity:0.6"
+                ># ARQ-Daten: localhost:8301</span></div>
+              <div><span
+                  class="text-slate-muted"
+                  style="opacity:0.6"
+                ># Broadcast: localhost:8100</span></div>
+              <div><span
+                  class="text-slate-muted"
+                  style="opacity:0.6"
+                ># Winlink, JS8Call, VarAC, vARIM oder Ihre Anwendung hierauf konfigurieren</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Windows tab (Installer) -->
+        <div
+          id="panel-windows-installer"
+          class="tab-panel space-y-4"
+        >
+          <div class="rounded-2xl border border-[rgba(237,78,15,0.12)] bg-navy overflow-hidden">
+            <div
+              class="flex items-center gap-3 px-5 py-3 bg-[rgba(237,78,15,0.05)] border-b border-[rgba(237,78,15,0.1)]"
+            >
+              <span
+                class="w-6 h-6 rounded-full bg-primary text-black text-xs font-black flex items-center justify-center"
+              >1</span>
+              <span class="text-slate-text text-sm font-semibold">Installer herunterladen</span>
+            </div>
+            <div class="code-block p-5">
+              <div><span
+                  class="text-slate-muted"
+                  style="opacity:0.6"
+                ># 1. Release-Seite aufrufen:</span></div>
+              <div><span
+                  class="text-slate-muted"
+                  style="opacity:0.6"
+                ># https://github.com/Rhizomatica/mercury/releases</span></div>
+              <div><span
+                  class="text-slate-muted"
+                  style="opacity:0.6"
+                ># 2. Neueste Mercury_X.Y.Z_Setup.exe herunterladen</span></div>
+            </div>
+          </div>
+          <div class="rounded-2xl border border-[rgba(237,78,15,0.12)] bg-navy overflow-hidden">
+            <div
+              class="flex items-center gap-3 px-5 py-3 bg-[rgba(237,78,15,0.05)] border-b border-[rgba(237,78,15,0.1)]"
+            >
+              <span
+                class="w-6 h-6 rounded-full bg-primary text-black text-xs font-black flex items-center justify-center"
+              >2</span>
+              <span class="text-slate-text text-sm font-semibold">Installer ausführen</span>
+            </div>
+            <div class="code-block p-5">
+              <div><span
+                  class="text-slate-muted"
+                  style="opacity:0.6"
+                ># Mercury_X.Y.Z_Setup.exe doppelklicken</span></div>
+              <div><span
+                  class="text-slate-muted"
+                  style="opacity:0.6"
+                ># Den Anweisungen des Installationsassistenten folgen</span></div>
+            </div>
+          </div>
+          <div class="rounded-2xl border border-[rgba(237,78,15,0.12)] bg-navy overflow-hidden">
+            <div
+              class="flex items-center gap-3 px-5 py-3 bg-[rgba(237,78,15,0.05)] border-b border-[rgba(237,78,15,0.1)]"
+            >
+              <span
+                class="w-6 h-6 rounded-full bg-primary text-black text-xs font-black flex items-center justify-center"
+              >3</span>
+              <span class="text-slate-text text-sm font-semibold">Einrichten &amp; starten</span>
+            </div>
+            <div class="code-block p-5">
+              <div><span
+                  class="text-slate-muted"
+                  style="opacity:0.6"
+                ># mercury.ini mit einem Texteditor Ihrer Wahl bearbeiten</span></div>
+              <div><span
+                  class="text-slate-muted"
+                  style="opacity:0.6"
+                ># Mercury nach Abschluss der Installation starten</span></div>
+            </div>
+          </div>
+          <div class="rounded-2xl border border-[rgba(237,78,15,0.12)] bg-navy overflow-hidden">
+            <div
+              class="flex items-center gap-3 px-5 py-3 bg-[rgba(237,78,15,0.05)] border-b border-[rgba(237,78,15,0.1)]"
+            >
+              <span
+                class="w-6 h-6 rounded-full bg-primary text-black text-xs font-black flex items-center justify-center"
+              >4</span>
+              <span class="text-slate-text text-sm font-semibold">Anwendung verbinden</span>
+            </div>
+            <div class="code-block p-5">
+              <div><span
+                  class="text-slate-muted"
+                  style="opacity:0.6"
+                ># Mercury stellt einen VARA-kompatiblen TCP-TNC bereit:</span></div>
+              <div><span
+                  class="text-slate-muted"
+                  style="opacity:0.6"
+                ># ARQ-Steuerung: localhost:8300</span></div>
+              <div><span
+                  class="text-slate-muted"
+                  style="opacity:0.6"
+                ># ARQ-Daten: localhost:8301</span></div>
+              <div><span
+                  class="text-slate-muted"
+                  style="opacity:0.6"
+                ># Broadcast: localhost:8100</span></div>
+              <div><span
+                  class="text-slate-muted"
+                  style="opacity:0.6"
+                ># Winlink, JS8Call, VarAC, vARIM oder Ihre Anwendung hierauf konfigurieren</span></div>
+            </div>
+          </div>
+        </div>
+        <!-- Source tab -->
+        <div
+          id="panel-source"
+          class="tab-panel space-y-4"
+        >
+          <div class="rounded-2xl border border-[rgba(237,78,15,0.12)] bg-navy overflow-hidden">
+            <div
+              class="flex items-center gap-3 px-5 py-3 bg-[rgba(237,78,15,0.05)] border-b border-[rgba(237,78,15,0.1)]"
+            >
+              <span
+                class="w-6 h-6 rounded-full bg-primary text-black text-xs font-black flex items-center justify-center"
+              >1</span>
+              <span class="text-slate-text text-sm font-semibold">Voraussetzungen</span>
+            </div>
+            <div class="code-block p-5">
+              <div><span
+                  class="text-slate-muted"
+                  style="opacity:0.6"
+                ># Benötigt: GCC, Make, ALSA/PulseAudio- und Hamlib-Entwicklerbibliotheken</span></div>
+              <div><span class="text-primary select-none">$ </span><span class="text-slate-text">sudo apt-get install
+                  build-essential libasound2-dev \</span></div>
+              <div><span
+                  class="text-slate-text"
+                  style="opacity:0.8"
+                > libpulse-dev libhamlib-dev</span></div>
+            </div>
+          </div>
+          <div class="rounded-2xl border border-[rgba(237,78,15,0.12)] bg-navy overflow-hidden">
+            <div
+              class="flex items-center gap-3 px-5 py-3 bg-[rgba(237,78,15,0.05)] border-b border-[rgba(237,78,15,0.1)]"
+            >
+              <span
+                class="w-6 h-6 rounded-full bg-primary text-black text-xs font-black flex items-center justify-center"
+              >2</span>
+              <span class="text-slate-text text-sm font-semibold">Repository klonen</span>
+            </div>
+            <div class="code-block p-5">
+              <div><span class="text-primary select-none">$ </span><span class="text-slate-text">git clone
+                  https://github.com/Rhizomatica/mercury.git</span></div>
+              <div><span class="text-primary select-none">$ </span><span class="text-slate-text">cd mercury</span></div>
+              <div><span
+                  class="text-slate-muted"
+                  style="opacity:0.6"
+                ># Compiler-Optionen in config.mk prüfen</span></div>
+              <div><span class="text-primary select-none">$ </span><span class="text-slate-text">cat config.mk</span>
+              </div>
+            </div>
+          </div>
+          <div class="rounded-2xl border border-[rgba(237,78,15,0.12)] bg-navy overflow-hidden">
+            <div
+              class="flex items-center gap-3 px-5 py-3 bg-[rgba(237,78,15,0.05)] border-b border-[rgba(237,78,15,0.1)]"
+            >
+              <span
+                class="w-6 h-6 rounded-full bg-primary text-black text-xs font-black flex items-center justify-center"
+              >3</span>
+              <span class="text-slate-text text-sm font-semibold">Kompilieren &amp; installieren</span>
+            </div>
+            <div class="code-block p-5">
+              <div><span class="text-primary select-none">$ </span><span class="text-slate-text">make -j$(nproc) # Mit allen
+                  CPU-Kernen kompilieren</span></div>
+              <div><span class="text-primary select-none">$ </span><span class="text-slate-text">sudo make install #
+                  Systemweit installieren</span></div>
+              <div><span class="text-primary select-none">$ </span><span class="text-slate-text">mercury -h # Alle
+                  Optionen anzeigen</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom links -->
+        <div class="flex flex-col sm:flex-row gap-4 justify-center mt-10">
+          <a
+            href="https://rhizomatica.github.io/mercury/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2 border border-[rgba(237,78,15,0.3)] hover:border-primary text-primary font-semibold px-7 py-3.5 rounded-xl text-sm"
+          >
+            <svg
+              class="w-4 h-4"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              aria-hidden="true"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
+              />
+            </svg>
+            Vollständige Dokumentation (EN)
+          </a>
+          <a
+            href="https://github.com/Rhizomatica/mercury/releases/latest"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2 bg-primary hover:bg-primary-dark text-black font-bold px-7 py-3.5 rounded-xl text-sm"
+          >
+            <svg
+              class="w-4 h-4"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              aria-hidden="true"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2.5"
+                d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
+              />
+            </svg>
+            Neueste Version herunterladen
+          </a>
+        </div>
+
+      </div>
+    </section>
+    <!-- ══════════════════════════ COMMUNITY ════════════════════════════ -->
+    <section
+      id="community"
+      class="section-padding bg-navy grid-bg"
+      aria-labelledby="community-heading"
+    >
+      <div class="max-w-5xl mx-auto px-6">
+        <div class="text-center">
+          <h2
+            id="community-heading"
+            class="font-heading font-black text-white mb-4"
+            style="font-size: clamp(2rem, 5vw, 3.5rem);"
+          >
+            Werden Sie Teil unserer <span class="text-primary">Community</span>
+          </h2>
+          <p class="text-slate-muted max-w-2xl mx-auto leading-relaxed mb-6">
+            Tragen Sie sich in unsere Mailingliste ein, um mitzuwirken, Fehler zu melden und die Zukunft der KW-Kommunikation mitzugestalten.
+          </p>
+          <div class="flex flex-wrap gap-4 justify-center">
+            <a
+              href="https://lists.riseup.net/www/info/hermes-general"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-6 py-3 bg-primary text-black font-semibold rounded-xl hover:opacity-90 transition"
+            >
+              Mailingliste abonnieren
+              <svg
+                class="w-4 h-4"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                aria-hidden="true"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
+                />
+              </svg>
+            </a>
+            <a
+              href="https://github.com/Rhizomatica/mercury"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-6 py-3 border border-primary text-primary font-semibold rounded-xl hover:bg-[rgba(237,78,15,0.1)] transition"
+            >
+              Auf GitHub ansehen
+              <svg
+                class="w-4 h-4"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                aria-hidden="true"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
+                />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ═══════════════════════════════ FOOTER ═══════════════════════════════ -->
+  <footer
+    class="bg-[#010912] border-t border-[rgba(237,78,15,0.08)]"
+    aria-label="Fußzeile"
+  >
+    <div class="max-w-7xl mx-auto px-6 py-16">
+
+      <div class="grid grid-cols-1 lg:grid-cols-5 gap-12 mb-14">
+
+        <!-- Brand -->
+        <div class="lg:col-span-2">
+          <div class="flex items-center gap-3 mb-5">
+            <a
+              href="https://www.rhizomatica.org"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Website von Rhizomatica"
+            >
+              <img
+                src="images/logo.png"
+                alt="Rhizomatica"
+                width="44"
+                height="44"
+                class="h-11 w-auto flex-shrink-0"
+                loading="lazy"
+                decoding="async"
+              />
+            </a>
+            <a
+              href="https://hermes.radio/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Website des HERMES-Projekts"
+            >
+              <img
+                src="images/logo-hermes-500.png"
+                alt="HERMES-Projekt"
+                width="62"
+                height="44"
+                class="h-11 w-auto flex-shrink-0 invert"
+                loading="lazy"
+                decoding="async"
+              />
+            </a>
+            <div>
+              <span class="font-heading font-bold text-xl text-white tracking-tight">Mercury</span>
+              <span
+                class="block text-[10px] text-primary font-mono tracking-widest uppercase"
+                style="opacity:0.6"
+              >KW-Modem</span>
+            </div>
+          </div>
+          <p class="text-slate-muted text-sm leading-relaxed mb-6 max-w-sm">
+            Ein vollständig quelloffenes digitales OFDM-Funkprotokoll für KW-Broadcast und ARQ-Punkt-zu-Punkt-
+            Verbindungen. Entwickelt für die Gemeinschaften, die Kommunikation am dringendsten brauchen. Entwickelt von Rhizomatica im Rahmen des
+            <a
+              href="https://hermes.radio/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-primary hover:underline"
+            >HERMES-Projekts</a>.
+          </p>
+          <a
+            href="#donate"
+            class="inline-flex items-center gap-2 bg-primary hover:bg-primary-dark text-black font-bold text-sm px-5 py-2.5 rounded-lg transition mb-6"
+          >
+            Spenden
+          </a>
+          <div class="flex items-center gap-4">
+            <a
+              href="https://github.com/Rhizomatica/mercury"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-slate-muted hover:text-primary"
+              aria-label="Mercury auf GitHub"
+            >
+              <svg
+                class="w-5 h-5"
+                fill="currentColor"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path
+                  d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"
+                />
+              </svg>
+            </a>
+            <a
+              href="https://twitter.com/rhizomatica"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-slate-muted hover:text-primary"
+              aria-label="Rhizomatica auf Twitter/X"
+            >
+              <svg
+                class="w-5 h-5"
+                fill="currentColor"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path
+                  d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"
+                />
+              </svg>
+            </a>
+            <a
+              href="https://www.linkedin.com/company/rhizomatica"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-slate-muted hover:text-primary"
+              aria-label="Rhizomatica auf LinkedIn"
+            >
+              <svg
+                class="w-5 h-5"
+                fill="currentColor"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path
+                  d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
+                />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Links -->
+        <div class="lg:col-span-3 grid grid-cols-1 sm:grid-cols-3 gap-8">
+          <div>
+            <h3 class="font-heading font-bold text-white text-sm mb-4 tracking-wide">Projekt</h3>
+            <ul
+              class="space-y-3"
+              role="list"
+            >
+              <li><a
+                  href="https://github.com/Rhizomatica/mercury"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-slate-muted hover:text-primary text-sm"
+                >GitHub-Repository</a></li>
+              <li><a
+                  href="https://github.com/Rhizomatica/mercury/releases"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-slate-muted hover:text-primary text-sm"
+                >Versionen</a></li>
+              <li><a
+                  href="https://rhizomatica.github.io/mercury/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-slate-muted hover:text-primary text-sm"
+                >Dokumentation</a></li>
+              <li><a
+                  href="https://github.com/Rhizomatica/mercury-qt"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-slate-muted hover:text-primary text-sm"
+                >Grafische Oberfläche (mercury-qt)</a></li>
+              <li><a
+                  href="https://rhizomatica.github.io/mercury/app/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-slate-muted hover:text-primary text-sm"
+                >Weboberfläche</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="font-heading font-bold text-white text-sm mb-4 tracking-wide">Community</h3>
+            <ul
+              class="space-y-3"
+              role="list"
+            >
+              <li><a
+                  href="https://lists.riseup.net/www/info/hermes-general"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-slate-muted hover:text-primary text-sm"
+                >Mailingliste</a></li>
+              <li><a
+                  href="https://hermes.radio/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-slate-muted hover:text-primary text-sm"
+                >HERMES-Projekt</a></li>
+              <li><a
+                  href="https://www.rhizomatica.org/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-slate-muted hover:text-primary text-sm"
+                >Rhizomatica</a></li>
+              <li><a
+                  href="https://www.ardc.net/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-slate-muted hover:text-primary text-sm"
+                >ARDC</a></li>
+              <li><a
+                  href="https://www.youtube.com/@rhizomatica_communications/playlists"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-slate-muted hover:text-primary text-sm"
+                >YouTube-Demos</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="font-heading font-bold text-white text-sm mb-4 tracking-wide">Rechtliches &amp; Code</h3>
+            <ul
+              class="space-y-3"
+              role="list"
+            >
+              <li><a
+                  href="https://github.com/Rhizomatica/mercury/blob/mercuryv2/LICENSE"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-slate-muted hover:text-primary text-sm"
+                >GPL-3.0-Lizenz</a></li>
+              <li><a
+                  href="https://github.com/Rhizomatica/mercury/blob/mercuryv2/LICENSE-freedv"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-slate-muted hover:text-primary text-sm"
+                >LGPL-2.1 (FreeDV)</a></li>
+              <li><a
+                  href="https://github.com/Rhizomatica/mercury/issues"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-slate-muted hover:text-primary text-sm"
+                >Probleme &amp; Fehler</a></li>
+              <li><a
+                  href="https://github.com/Rhizomatica/mercury/pulls"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-slate-muted hover:text-primary text-sm"
+                >Pull Requests</a></li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="border-t border-[rgba(237,78,15,0.08)] pt-8">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+          <p class="text-slate-muted text-xs text-center md:text-left">
+            &copy; <span id="year"></span>
+            <a
+              href="https://www.rhizomatica.org/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hover:text-primary"
+            >Rhizomatica Communications</a>.
+            Mercury ist <a
+              href="https://github.com/Rhizomatica/mercury/blob/mercuryv2/LICENSE"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-primary hover:underline"
+            >unter GPL-3.0 lizenziert</a>.
+          </p>
+          <div class="flex items-center gap-2 text-xs text-slate-muted font-mono">
+            <span
+              class="w-1.5 h-1.5 rounded-full bg-primary"
+              aria-hidden="true"
+            ></span>
+            Teil des <a
+              href="https://hermes.radio/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-primary hover:underline"
+            >HERMES-Projekts</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+
+</body>
+
+</html>
